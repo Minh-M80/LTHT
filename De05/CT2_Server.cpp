@@ -10,7 +10,7 @@ int maxVal = -1;
 bool stop = false;
 mutex mtx;
 
-// Hàm nh?n d? li?u (Task chính)
+// Hï¿½m nh?n d? li?u (Task chï¿½nh)
 void receiveData(SOCKET client) {
     while (true) {
         int k;
@@ -33,7 +33,7 @@ void receiveData(SOCKET client) {
     }
 }
 
-// Hàm timer (hi?n th? max liên t?c)
+// Hï¿½m timer (hi?n th? max liï¿½n t?c)
 void timerTask() {
     while (!stop) {
         mtx.lock();
@@ -60,7 +60,7 @@ int main() {
     bind(server, (sockaddr*)&addr, sizeof(addr));
     listen(server, 1);
 
-    cout << "Server dang cho ket noi...\n";
+    cout << "Server dang cho ket  noi...\n";
 
     SOCKET client = accept(server, NULL, NULL);
 
