@@ -33,12 +33,12 @@ void task1() {
 }
 
 void task2() {
-    while (true) {
+    while (!stop) {
         mtx.lock();
         cout << "st = [" << st << "]" << endl;
         mtx.unlock();
 
-        if (stop) break;
+        
 
         this_thread::sleep_for(chrono::milliseconds(500));
     }
