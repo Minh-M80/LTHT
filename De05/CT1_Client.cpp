@@ -6,10 +6,10 @@
 
 using namespace std;
 
-// Hàm sinh s? và g?i
+// Hï¿½m sinh s? vï¿½ g?i
 void generateAndSend(SOCKET s) {
     while (true) {
-        int k = rand() % 20000; // s? ng?u nhiên
+        int k = rand() % 20000; // s? ng?u nhiï¿½n
 
         // g?i sang server
         send(s, (char*)&k, sizeof(int), 0);
@@ -33,7 +33,7 @@ int main() {
     // t?o socket
     SOCKET s = socket(AF_INET, SOCK_STREAM, 0);
 
-    // c?u hình server
+    // c?u hï¿½nh server
     sockaddr_in server;
     server.sin_family = AF_INET;
     server.sin_port = htons(5000);
@@ -42,7 +42,7 @@ int main() {
     // k?t n?i
     connect(s, (sockaddr*)&server, sizeof(server));
 
-    // g?i hàm
+    // g?i hï¿½m
     generateAndSend(s);
 
     closesocket(s);

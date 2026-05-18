@@ -15,7 +15,7 @@ mutex mtx;
 // Thread1: d?c file
 void thread1() {
     ifstream file("vd.txt");
-
+    
     char c;
     while (file.get(c)) {
         mtx.lock();

@@ -10,9 +10,12 @@ bool stop = false;
 void readFile() {
     int countA = 0;
 
+    int pos = 0;
+        
     while (!stop) {
         ifstream file("vidu.txt");
-
+        
+        file.seekg(pos); // di chuyen con tro den vi tri cuoi cung da doc
         char c;
 
         while (file.get(c)) {
@@ -20,6 +23,8 @@ void readFile() {
 
             if (c == 'A')
                 countA++;
+            
+                pos++;
 
             if (c == '#') {
                 stop = true;
