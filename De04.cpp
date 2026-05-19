@@ -14,7 +14,7 @@ void task1(){
 		int x = rand() % 20000;
 		mtx.lock();
 		cout<<"Sinh: " <<x <<endl;
-		mtx.unlock();
+		
 	
 	if(x > max1){
 		max2 = max1;
@@ -27,7 +27,7 @@ void task1(){
 		stop = true;
 		break;
 	}
-	
+	mtx.unlock();
 	this_thread::sleep_for(chrono::milliseconds(100));
 }
 }
